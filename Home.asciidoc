@@ -1,0 +1,23 @@
+= Transmission RPC API C#) =
+
+.Implemented methods:
+- session-get.
+- session-close.
+- port-test.
+- torrent-add (only base64 argument).
+- torrent-remove.
+
+== How to use ==
+
+[source,C#]
+----
+//Create Transsmission.API.RPC.Client and set host url property (optional set session id property).
+Client client = new Client();
+client.Host = "http://host:port/transmission/rpc";
+client.SessionID = "some_session_id";
+
+//After initialization, the client can call methods:
+var sessionInfo = client.GetSession();
+var allTorrents = client.TorrentsGetAll(client.AllTorrentsFields);
+//<...>
+----

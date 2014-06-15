@@ -1,10 +1,10 @@
 = Transmission RPC API C#) =
 
 .Implemented methods:
-- torrent-start-now
-- torrent-stop       
-- torrent-verify    
-- torrent-reannounce 
+- *torrent-start-now*
+- *torrent-stop*       
+- *torrent-verify*    
+- *torrent-reannounce* 
 - torrent-set
 - *torrent-get*
 - *torrent-add (Base64 argument only)*

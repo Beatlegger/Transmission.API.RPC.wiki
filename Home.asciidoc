@@ -1,11 +1,27 @@
 = Transmission RPC API C#) =
 
 .Implemented methods:
-- session-get.
-- session-close.
-- port-test.
-- torrent-add (only base64 argument).
-- torrent-remove.
+- torrent-start-now
+- torrent-stop       
+- torrent-verify    
+- torrent-reannounce 
+- torrent-set
+- *torrent-get*
+- *torrent-add (Base64 argument only)*
+- *torrent-remove*
+- torrent-set-location
+- torrent-rename-path
+- session-set
+- *session-get*
+- session-stats
+- *session-close*
+- blocklist-update
+- *port-test*
+- queue-move-top     
+- queue-move-up     
+- queue-move-down   
+- queue-move-bottom
+- free-space
 
 == How to use ==
 

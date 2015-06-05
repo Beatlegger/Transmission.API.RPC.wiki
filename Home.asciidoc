@@ -5,9 +5,7 @@
 [source,C#]
 ----
 //Create Transsmission.API.RPC.Client and set host url property (optional set session id property).
-Client client = new Client();
-client.Host = "http://host:port/transmission/rpc";
-client.SessionID = "some_session_id";
+Client client = new Client("HOST", "PARAM_SESSION_ID", "PARAM_LOGIN", "PARAM_PASS");
 
 //After initialization, the client can call methods:
 var sessionInfo = client.GetSession();

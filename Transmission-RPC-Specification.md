@@ -112,25 +112,22 @@ Request arguments:
    "uploadLimit"         | number     |maximum upload speed (KBps)
    "uploadLimited"       | boolean    |true if "uploadLimit" is honored
 
-   Just as an empty "ids" value is shorthand for "all ids", using an empty array
-   for "files-wanted", "files-unwanted", "priority-high", "priority-low", or
-   "priority-normal" is shorthand for saying "all files".
+Just as an empty "ids" value is shorthand for "all ids", using an empty array for "files-wanted", "files-unwanted", "priority-high", "priority-low", or "priority-normal" is shorthand for saying "all files".
 
-   Response arguments: none
+**Response arguments:**  
+none
 
 3.3.  Torrent Accessors
 
-   Method name: "torrent-get".
+Method name: "torrent-get".
 
-   Request arguments:
+Request arguments:  
 
-   (1) An optional "ids" array as described in 3.1.
-   (2) A required "fields" array of keys. (see list below)
-   (3) An optional "format" string specifying how to format the
-       "torrents" response field. Allowed values are "objects" (default)
-       and "table". (see "Response arguments" below)
+1. An optional "ids" array as described in 3.1.
+2. A required "fields" array of keys. (see list below)
+3. An optional "format" string specifying how to format the "torrents" response field. Allowed values are "objects" (default) and "table". (see "Response arguments" below)
 
-   Response arguments:
+Response arguments:
 
    (1) A "torrents" array.
 
@@ -154,7 +151,7 @@ Request arguments:
    corresponds to the data structure there.
 
    key                         | type                        | source
-   ----------------------------+-----------------------------+---------
+   ----------------------------|-----------------------------|---------
    activityDate                | number                      | tr_stat
    addedDate                   | number                      | tr_stat
    bandwidthPriority           | number                      | tr_priority_t
@@ -225,22 +222,28 @@ Request arguments:
    wanted                      | array (see below)           | n/a
    webseeds                    | array (see below)           | n/a
    webseedsSendingToUs         | number                      | tr_stat
-                               |                             |
-                               |                             |
-   -------------------+--------+-----------------------------+
-   files              | array of objects, each containing:   |
-                      +-------------------------+------------+
-                      | bytesCompleted          | number     | tr_torrent
-                      | length                  | number     | tr_info
-                      | name                    | string     | tr_info
-   -------------------+--------------------------------------+
-   fileStats          | a file's non-constant properties.    |
-                      | array of tr_info.filecount objects,  |
-                      | each containing:                     |
-                      +-------------------------+------------+
-                      | bytesCompleted          | number     | tr_torrent
-                      | wanted                  | boolean    | tr_info
-                      | priority                | number     | tr_info
+   files                       | array (see **files** below) |
+   fileStats                   | array (see **fileStats** below) |
+
+**Files**
+
+   key                         | type                        | source
+   ----------------------------|-----------------------------|---------
+   bytesCompleted              | number                      | tr_torrent
+   length                      | number                      | tr_info
+   name                        | string                      | tr_info
+
+**FileStats**  
+a file's non-constant properties.
+
+   key                         | type                        | source
+   ----------------------------|-----------------------------|---------
+   bytesCompleted              | number                      | tr_torrent
+   wanted                      | boolean                     | tr_info
+   priority                    | number                      | tr_info
+
+
+
    -------------------+--------------------------------------+
    labels             | an array of strings:                 |
                       +-------------------------+------------+
